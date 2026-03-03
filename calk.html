@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louise Kalkylator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins,wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #2e1065, #6d28d9, #a855f7);
+            position: relative;
+        }
+
+        /* TILLBAKA KNAPP */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        .back-btn:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .calculator {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+        }
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .display {
+            width: 100%;
+            height: 80px;
+            border-radius: 20px;
+            border: none;
+            margin-bottom: 25px;
+            padding: 20px;
+            font-size: 1.8rem;
+            text-align: right;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            outline: none;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        button.calc-btn {
+            height: 65px;
+            border-radius: 18px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255,255,255,0.12);
+            color: white;
+        }
+        button.calc-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.25); }
+        .operator { background: linear-gradient(135deg, #9333ea, #c084fc); }
+        .equal { background: linear-gradient(135deg, #7e22ce, #a855f7); grid-column: span 4; height: 75px; font-size: 1.4rem; }
+        .clear { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+        .special { background: linear-gradient(135deg, #5b21b6, #9333ea); }
+        .zero { grid-column: span 2; }
+    </style>
+</head>
+<body>
+    <!-- 🔙 TILLBAKA KNAPP -->
+    <button class="back-btn" onclick="location.href='index.html'">← Tillbaka</button>
+
+    <div class="calculator">
+        <div class="title">Louise Kalkylator</div>
+        <input type="text" class="display" id="display" disabled>
+
+        <div class="buttons">
+            <button class="clear calc-btn" onclick="clearDisplay()">C</button>
+            <button class="special calc-btn" onclick="deleteLast()">DEL</button>
+            <button class="special calc-btn" onclick="appendValue('^')">xⁿ</button>
+            <button class="special calc-btn" onclick="appendValue('√(')">√</button>
+
+            <button class="calc-btn" onclick="appendValue('7')">7</button>
+            <button class="calc-btn" onclick="appendValue('8')">8</button>
+            <button class="calc-btn" onclick="appendValue('9')">9</button>
+            <button class="operator calc-btn" onclick="appendValue('X')">X</button>
+
+            <button class="calc-btn" onclick="appendValue('4')">4</button>
+            <button class="calc-btn" onclick="appendValue('5')">5</button>
+            <button class="calc-btn" onclick="appendValue('6')">6</button>
+            <button class="operator calc-btn" onclick="appendValue('/')">÷</button>
+
+            <button class="calc-btn" onclick="appendValue('1')">1</button>
+            <button class="calc-btn" onclick="appendValue('2')">2</button>
+            <button class="calc-btn" onclick="appendValue('3')">3</button>
+            <button class="operator calc-btn" onclick="appendValue('-')">−</button>
+
+            <button class="zero calc-btn" onclick="appendValue('0')">0</button>
+            <button class="calc-btn" onclick="appendValue('.')">.</button>
+            <button class="operator calc-btn" onclick="appendValue('+')">+</button>
+
+            <button class="equal calc-btn" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculate() {
+            try {
+                let expr = display.value
+                    .replace(/X/g, '*')
+                    .replace(/√\(/g, 'Math.sqrt(')
+                    .replace(/\^/g, '**');
+
+                let open = (expr.match(/\(/g) || []).length;
+                let close = (expr.match(/\)/g) || []).length;
+                expr += ')'.repeat(Math.max(0, open - close));
+
+                display.value = eval(expr);
+            } catch {
+                display.value = 'Fel';
+            }
+        }
+    </script>
+</body>
+</html>

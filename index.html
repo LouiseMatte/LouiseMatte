@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Louise Matematik – Anslagstavla</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #6d28d9, #a855f7);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 1s ease;
+}
+
+h1 { font-size: 50px; margin-bottom: 30px; }
+
+.board {
+    background: rgba(255,255,255,0.05);
+    color: white;
+    width: 85%;
+    max-width: 800px;
+    min-height: 50%;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    font-size: 28px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+}
+
+button {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    margin: 12px;
+    border-radius: 18px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2); 
+}
+</style>
+</head>
+<body>
+
+<h1>💜 Louise Matematik</h1>
+
+<div class="board" id="board">
+    <p id="prov"><strong>📌 Nästa prov:</strong> Algebra kapitel 3 – 18 mars</p>
+    <p id="laxa"><strong>📚 Läxa:</strong> Sidan 45 uppgift 1–10</p>
+    <p id="påminnelse"><strong>📝 Påminnelse:</strong> Träna på ekvationer med parenteser</p>
+</div>
+
+<div>
+    <button onclick="location.href='flashcards.html'">Flashcard</button>
+    <button onclick="location.href='calk.html'">Kalkylator</button>
+    <button onclick="window.open('https://students.matteappen.se/exercises/available','_blank')">Magma</button>
+    <button onclick="adminLogin()">Redigera anslagstavla</button>
+</div>
+
+<script>
+const adminPassword = "matte2026"; // Lärarens lösenord
+
+// Ladda sparade värden från localStorage om de finns
+window.onload = function() {
+    if(localStorage.getItem('prov')) {
+        document.getElementById('prov').innerHTML = localStorage.getItem('prov');
+    }
+    if(localStorage.getItem('laxa')) {
+        document.getElementById('laxa').innerHTML = localStorage.getItem('laxa');
+    }
+    if(localStorage.getItem('påminnelse')) {
+        document.getElementById('påminnelse').innerHTML = localStorage.getItem('påminnelse');
+    }
+};
+
+function adminLogin() {
+    const input = prompt("Ange lösenord för att redigera anslagstavlan:");
+    if (input === adminPassword) {
+        editBoard();
+    } else {
+        alert("Fel lösenord!");
+    }
+}
+
+function editBoard() {
+    // Redigera nästa prov först
+    const nextProv = prompt("Redigera 'Nästa prov':", document.getElementById('prov').innerText);
+    if (nextProv !== null) {
+        document.getElementById('prov').innerText = nextProv;
+        localStorage.setItem('prov', nextProv); // sparar i localStorage
+    }
+
+    // Redigera läxa
+    const laxa = prompt("Redigera 'Läxa':", document.getElementById('laxa').innerText);
+    if (laxa !== null) {
+        document.getElementById('laxa').innerText = laxa;
+        localStorage.setItem('laxa', laxa);
+    }
+
+    // Redigera påminnelse
+    const påminnelse = prompt("Redigera 'Påminnelse':", document.getElementById('påminnelse').innerText);
+    if (påminnelse !== null) {
+        document.getElementById('påminnelse').innerText = påminnelse;
+        localStorage.setItem('påminnelse', påminnelse);
+    }
+
+    alert("Anslagstavlan har uppdaterats och sparats!");
+}
+</script>
+
+</body>
+</html>
