@@ -125,8 +125,36 @@ button:hover { transform: scale(1.08); box-shadow: 0 15px 30px rgba(0,0,0,0.3); 
 <script>
 const adminPassword = "matte2026";
 let cards = JSON.parse(localStorage.getItem('flashcards')) || [
-    { id:1, question:"Vilket tal kommer härnäst? 3,6,9,12,?", answer:"15" },
-    { id:2, question:"Vilket tal saknas? 5,10,20,40,?", answer:"80" }
+{ id:1, question:"Vilket tal kommer härnäst? 4,8,12,16,?", answer:"20" },
+{ id:2, question:"Förenkla uttrycket: 6x + 3x", answer:"9x" },
+{ id:3, question:"Beräkna: 4(2 + 3)", answer:"20" },
+{ id:4, question:"Beräkna: 3^3", answer:"27" },
+{ id:5, question:"Lös ekvationen: x + 6 = 14", answer:"8" },
+{ id:6, question:"Ett tal plus 5 är 11. Vilket är talet?", answer:"6" },
+{ id:7, question:"Vilket tal kommer härnäst? 2,5,8,11,?", answer:"14" },
+{ id:8, question:"Förenkla uttrycket: 10a - 4a", answer:"6a" },
+{ id:9, question:"Förenkla: 3(x + 4)", answer:"3x + 12" },
+{ id:10, question:"Beräkna: 5^2", answer:"25" },
+{ id:11, question:"Lös ekvationen: 2x = 18", answer:"9" },
+{ id:12, question:"Tre gånger ett tal är 21. Vilket är talet?", answer:"7" },
+{ id:13, question:"Vilket tal kommer härnäst? 5,10,15,20,?", answer:"25" },
+{ id:14, question:"Förenkla uttrycket: 7y + 2y", answer:"9y" },
+{ id:15, question:"Beräkna: 6(1 + 4)", answer:"30" },
+{ id:16, question:"Beräkna: 2^5", answer:"32" },
+{ id:17, question:"Lös ekvationen: x - 7 = 5", answer:"12" },
+{ id:18, question:"Ett tal minus 3 är 9. Vilket är talet?", answer:"12" },
+{ id:19, question:"Vilket tal kommer härnäst? 3,6,12,24,?", answer:"48" },
+{ id:20, question:"Förenkla uttrycket: 9b - 5b", answer:"4b" },
+{ id:21, question:"Förenkla: 2(x + 6)", answer:"2x + 12" },
+{ id:22, question:"Beräkna: 4^3", answer:"64" },
+{ id:23, question:"Lös ekvationen: 3x = 24", answer:"8" },
+{ id:24, question:"Fyra gånger ett tal är 28. Vilket är talet?", answer:"7" },
+{ id:25, question:"Vilket tal kommer härnäst? 7,14,21,28,?", answer:"35" },
+{ id:26, question:"Förenkla uttrycket: 8m + 3m", answer:"11m" },
+{ id:27, question:"Beräkna: 5(3 + 2)", answer:"25" },
+{ id:28, question:"Beräkna: 6^2", answer:"36" },
+{ id:29, question:"Lös ekvationen: x + 9 = 17", answer:"8" },
+{ id:30, question:"Ett tal gånger 5 är 35. Vilket är talet?", answer:"7" }
 ];
 let currentIndex = 0, flipped = false;
 let editIndex = null;
@@ -232,4 +260,5 @@ function cancelEdit() {
 updateCard();
 </script>
 </body>
+
 </html>
